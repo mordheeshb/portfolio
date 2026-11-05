@@ -1,378 +1,380 @@
 <template>
-  <section class="section-projects ai-tools-section" id="projects">
-    <div class="container ai-tools-shell">
-      <div class="ai-showcase-preview" aria-label="AI tool preview panel">
-        <div class="preview-surface">
-          <div class="preview-grid">
-            <div
-              v-for="(tool, index) in aiTools.slice(0, 6)"
-              :key="tool.name"
-              class="preview-chip"
-              :class="{ active: activeTool?.name === tool.name }"
-              :style="{ '--delay': `${index * 80}ms` }"
-            >
-              <span>{{ tool.short }}</span>
-            </div>
-          </div>
-          <div class="preview-badge">{{ activeTool ? activeTool.short : 'AI' }}</div>
+  <section class="section-projects" id="projects">
+    <div class="container">
+      <div class="section-header split-header">
+        <div>
+          <p class="section-eyebrow">Selected Work</p>
+          <h2 class="section-title">
+            <span>Product systems</span>
+            <span class="highlight-text">built to ship.</span>
+          </h2>
         </div>
+        <p class="section-copy">
+          A curated view of the first three projects in my portfolio, preserving each original detail and excluding the fourth project from the visible section.
+        </p>
       </div>
 
-      <div class="ai-tools-panel">
-        <div class="ai-tools-header">
-          <span class="meta-kicker">MAY 2026</span>
-          <span class="meta-divider">•</span>
-          <span class="meta-kicker">AI TOOLKIT</span>
-        </div>
+      <div class="projects-list">
+        <article v-for="(project, index) in visibleProjects" :key="project.id" :class="['project-row', { reverse: project.reverse }]">
+          <div class="project-number">{{ project.number }}</div>
 
-        <h2 class="ai-tools-title">AI Tools &amp; Technologies</h2>
-
-        <p class="ai-tools-summary">
-          I explore modern AI workflows across model APIs, agent tooling, orchestration,
-          and developer experience. This stack reflects how I think about building with AI responsibly,
-          efficiently, and with practical product impact.
-        </p>
-
-        <div class="tool-grid">
-          <button
-            v-for="tool in aiTools"
-            :key="tool.name"
-            class="tool-card"
-            :class="{ active: activeTool?.name === tool.name }"
-            type="button"
-            @click="toggleTool(tool.name)"
-          >
-            <div class="tool-card-top">
-              <span class="tool-mark" :style="{ background: tool.accent }">{{ tool.short }}</span>
-              <span class="expand-indicator">{{ activeTool?.name === tool.name ? '−' : '+' }}</span>
-            </div>
-            <span class="tool-category">{{ tool.category }}</span>
-            <h3>{{ tool.name }}</h3>
-          </button>
-        </div>
-
-        <div v-if="activeTool" class="tool-detail open">
-          <div class="tool-detail-inner">
-            <div class="detail-header">
-              <span class="detail-mark" :style="{ background: activeTool.accent }">{{ activeTool.short }}</span>
-              <div>
-                <span class="detail-kicker">Selected Tool</span>
-                <h3>{{ activeTool.name }}</h3>
-              </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="project-year">{{ project.year }}</span>
+              <span class="project-category">{{ project.category }}</span>
             </div>
 
-            <div class="detail-block">
-              <span class="detail-label">What it is:</span>
-              <p>{{ activeTool.whatItIs }}</p>
+            <h3 class="project-title">{{ project.title }}</h3>
+            <p class="project-desc">{{ project.desc }}</p>
+
+            <div class="project-tags">
+              <span v-for="tag in project.tags" :key="`${project.id}-${tag}`" class="tag">{{ tag }}</span>
             </div>
 
-            <div class="detail-block">
-              <span class="detail-label">What I know:</span>
-              <p>{{ activeTool.whatIKnow }}</p>
-            </div>
-
-            <div class="detail-block">
-              <span class="detail-label">How it is used:</span>
-              <p>{{ activeTool.howUsed }}</p>
-            </div>
-
-            <div class="detail-block">
-              <span class="detail-label">My Experience:</span>
-              <p>{{ activeTool.experience }}</p>
-            </div>
-
-            <div class="detail-block">
-              <span class="detail-label">Example Applications:</span>
-              <ul class="example-list">
-                <li v-for="example in activeTool.examples" :key="example">{{ example }}</li>
-              </ul>
+            <div class="project-links">
+              <a v-if="project.video" :href="project.video" target="_blank" rel="noopener" class="project-link">Watch Demo</a>
             </div>
           </div>
+
+          <div class="project-image">
+            <div v-if="project.image" class="project-img-wrap">
+              <img :src="project.image" :alt="project.title" />
+            </div>
+            <div v-else class="project-img-placeholder">✦</div>
+            <div class="project-img-overlay"></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-projects ai-tools-section" id="ai-tools">
+    <div class="container">
+      <div class="section-header split-header">
+        <div>
+          <p class="section-eyebrow">AI Tooling</p>
+          <h2 class="section-title">
+            <span>AI tools</span>
+            <span class="highlight-text">I understand and use.</span>
+          </h2>
         </div>
+        <p class="section-copy">
+          A lightweight overview of the systems, workflows, and agentic tooling I evaluate and apply in modern product and engineering work.
+        </p>
+      </div>
+
+      <div class="tools-grid">
+        <button
+          v-for="tool in aiTools"
+          :key="tool.name"
+          type="button"
+          class="tool-card"
+          :class="{ active: activeToolName === tool.name }"
+          :aria-expanded="activeToolName === tool.name"
+          @click="toggleTool(tool.name)"
+        >
+          <div class="tool-card-header">
+            <span class="tool-badge" :style="{ background: tool.accent }">{{ tool.short }}</span>
+            <span class="tool-toggle" aria-hidden="true">{{ activeToolName === tool.name ? '−' : '+' }}</span>
+          </div>
+
+          <div class="tool-category">{{ tool.category }}</div>
+          <h3 class="tool-name">{{ tool.name }}</h3>
+
+          <div class="tool-details" :class="{ open: activeToolName === tool.name }">
+            <div class="tool-detail-inner">
+              <div class="detail-group">
+                <span class="detail-label">Overview</span>
+                <p>{{ tool.overview }}</p>
+              </div>
+
+              <div class="detail-group">
+                <span class="detail-label">Core Capabilities</span>
+                <ul class="detail-list">
+                  <li v-for="item in tool.coreCapabilities" :key="item">{{ item }}</li>
+                </ul>
+              </div>
+
+              <div class="detail-group">
+                <span class="detail-label">What I Understand</span>
+                <p>{{ tool.whatIUnderstand }}</p>
+              </div>
+
+              <div class="detail-group">
+                <span class="detail-label">Practical Applications</span>
+                <ul class="detail-list">
+                  <li v-for="item in tool.practicalApplications" :key="item">{{ item }}</li>
+                </ul>
+              </div>
+
+              <div class="detail-group">
+                <span class="detail-label">Development Workflow</span>
+                <p>{{ tool.developmentWorkflow }}</p>
+              </div>
+
+              <div class="detail-group">
+                <span class="detail-label">Technologies &amp; Integrations</span>
+                <p>{{ tool.integrations }}</p>
+              </div>
+
+              <div v-if="tool.emergingConcepts?.length" class="detail-group">
+                <span class="detail-label">Emerging AI Concepts</span>
+                <ul class="detail-list">
+                  <li v-for="item in tool.emergingConcepts" :key="item">{{ item }}</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </button>
       </div>
     </div>
   </section>
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
+import { projects } from '../data/projects.js'
+
+const visibleProjects = projects.slice(0, 3)
 
 const aiTools = [
   {
     name: 'Google Gemini',
     short: 'GM',
     category: 'Multimodal AI',
-    accent: 'linear-gradient(135deg, rgba(109,168,255,0.2), rgba(57,91,255,0.38))',
-    whatItIs: 'Google Gemini is a multimodal foundation model family built for reasoning, long-context understanding, and cross-format AI interactions across text, images, code, and audio.',
-    whatIKnow: 'I understand the core model capabilities, API patterns, prompt design, and how Gemini fits into AI-assisted product workflows. I follow the ecosystem closely and can reason about model trade-offs and usage patterns.',
-    howUsed: 'Gemini is used for rapid prototyping, multimodal interfaces, research synthesis, and AI-assisted application building where long-context reasoning is valuable.',
-    experience: 'Conceptual understanding plus practical experimentation with model APIs and prompt patterns. I am continuing to deepen production-oriented experience in this area.',
-    examples: [
-      'Multimodal AI capabilities across text, image, and audio workflows.',
-      'Long-context processing for summarisation, retrieval, and document analysis.',
-      'Gemini API integration for AI-assisted product experiences.'
-    ]
+    accent: 'linear-gradient(135deg, rgba(124,154,255,0.2), rgba(93,117,220,0.44))',
+    overview: 'Google Gemini is a multimodal AI model family designed for reasoning, context-heavy analysis, and cross-format workflows across text, images, code, and voice.',
+    coreCapabilities: ['Multimodal understanding', 'Long-context processing', 'Gemini API integration', 'AI-assisted product workflows'],
+    whatIUnderstand: 'I understand the model architecture and API patterns behind Gemini, particularly how long-context reasoning and multimodal inputs are used in product experiences and AI-assisted applications.',
+    practicalApplications: ['AI copilots for research and summarisation', 'Document analysis for large content sets', 'Multimodal interfaces for UX and product prototyping'],
+    developmentWorkflow: 'Gemini fits well when I need strong contextual reasoning, fast ideation, and product features that benefit from multimodal inputs rather than a purely text-only interaction.',
+    integrations: 'Gemini API, Google AI ecosystem, prompt orchestration, structured output generation, real-time AI product experiences.',
+    emergingConcepts: ['Agentic AI', 'Context engineering', 'Multimodal workflows'],
   },
   {
     name: 'Claude',
     short: 'CL',
     category: 'Reasoning AI',
-    accent: 'linear-gradient(135deg, rgba(153,117,77,0.22), rgba(102,80,58,0.42))',
-    whatItIs: 'Claude is a conversational AI model focused on thoughtful reasoning, document analysis, and high-quality software collaboration for coding and knowledge work.',
-    whatIKnow: 'I value Claude for long-form reasoning, structured planning, writing, and specification work. I understand the patterns behind using it effectively for code review, design thinking, and architecture discussions.',
-    howUsed: 'It is used for planning, feature breakdowns, technical documentation, debugging strategy, and supporting thoughtful AI-assisted development workflows.',
-    experience: 'I have practical experience using Claude as a thinking partner for analysis and product work, with a strong understanding of the workflow value it brings to software teams.',
-    examples: [
-      'AI-assisted software development and code review.',
-      'Specification and planning workflows for product and engineering teams.',
-      'Large-context analysis for technical documents and implementation notes.'
-    ]
+    accent: 'linear-gradient(135deg, rgba(186,166,149,0.22), rgba(117,95,80,0.42))',
+    overview: 'Claude is a reasoning-first AI model that excels at careful analysis, long-form synthesis, and high-quality collaboration on technical and product work.',
+    coreCapabilities: ['Reasoning and analysis', 'Large context handling', 'Specification work', 'Coding assistance'],
+    whatIUnderstand: 'I understand Claude as a strong tool for structured thought, design reasoning, and technical planning. It is especially useful for clarifying ambiguous requirements and exploring ideas deeply.',
+    practicalApplications: ['Technical writing and architecture planning', 'Code review and debugging support', 'Product specification and requirement refinement'],
+    developmentWorkflow: 'Claude fits into AI-assisted software engineering where reflection, nuance, and structured thinking matter as much as raw generation speed.',
+    integrations: 'LLM API workflows, prompt engineering, analysis pipelines, structured planning assistants, code review collaboration.',
+    emergingConcepts: ['Specification-driven development', 'Human-in-the-loop workflows', 'AI-assisted software engineering'],
   },
   {
     name: 'Claude Code',
     short: 'CC',
     category: 'Agentic Coding',
-    accent: 'linear-gradient(135deg, rgba(189,138,92,0.18), rgba(92,73,52,0.46))',
-    whatItIs: 'Claude Code is an AI-native coding workflow that brings model-driven reasoning directly into the terminal and repository context for coding tasks.',
-    whatIKnow: 'I understand the value of agentic development, repository-aware coding, iterative refinement, and prompt-driven engineering loops. I see it as a powerful bridge between LLM reasoning and real code execution.',
-    howUsed: 'It is used to generate, refactor, debug, and reason through code while retaining context from the project structure and task goals.',
-    experience: 'Hands-on experimentation with agentic coding patterns and workflow design; I understand the advantages and limitations of using AI for repository-scale development.',
-    examples: [
-      'Refactoring existing codebases with guided AI collaboration.',
-      'Runtime debugging via targeted repository context and code reasoning.',
-      'Rapid feature scaffolding and implementation planning in complex projects.'
-    ]
+    accent: 'linear-gradient(135deg, rgba(188,148,99,0.2), rgba(103,79,61,0.42))',
+    overview: 'Claude Code brings assistant-driven coding directly into terminal workflows, allowing AI to interpret repository context and help with implementation tasks.',
+    coreCapabilities: ['Repository-aware coding', 'Debugging workflows', 'Refactoring support', 'Agentic code execution'],
+    whatIUnderstand: 'I understand the value of coding agents for iterative implementation, fast task execution, and context-aware workflow acceleration in real engineering projects.',
+    practicalApplications: ['Repository refactors', 'Issue triage and debugging', 'Feature scaffolding and implementation planning'],
+    developmentWorkflow: 'It supports a more autonomous coding loop where the model understands the project, proposes changes, and helps me iterate faster without losing engineering judgment.',
+    integrations: 'Terminal workflows, git-based code review, IDE collaboration, project-aware code generation.',
+    emergingConcepts: ['Agentic AI', 'AI-assisted software engineering', 'Autonomous coding workflows'],
   },
   {
     name: 'ChatGPT',
     short: 'CG',
     category: 'General AI',
-    accent: 'linear-gradient(135deg, rgba(92,214,169,0.18), rgba(21,115,84,0.42))',
-    whatItIs: 'ChatGPT is a general-purpose conversational AI system used for reasoning, synthesis, coding help, technical exploration, and human-like dialogue.',
-    whatIKnow: 'I understand how to use it for ideation, technical explanation, debugging, abstraction, and workflow acceleration without replacing disciplined engineering judgment.',
-    howUsed: 'It supports brainstorming, API exploration, frontend iteration, architectural thinking, and quick-turn code or concept validation.',
-    experience: 'I use ChatGPT as a practical assistant in product and technical problem solving, especially for ideation, iteration, and quick technical clarification.',
-    examples: [
-      'Fast technical concept exploration and architecture ideation.',
-      'Debugging ideas and code review conversations.',
-      'Prompt-driven UI and product iteration for frontend work.'
-    ]
+    accent: 'linear-gradient(135deg, rgba(102,213,175,0.2), rgba(26,123,94,0.42))',
+    overview: 'ChatGPT is a versatile general-purpose LLM that supports reasoning, synthesis, conversation, coding help, and structured outputs across many workflows.',
+    coreCapabilities: ['General reasoning', 'Code explanations', 'Tool calling', 'Structured output generation'],
+    whatIUnderstand: 'I use ChatGPT as a rapid thinking partner for technical ideation, debugging strategy, and synthesis. It is valuable when paired with strong engineering judgment.',
+    practicalApplications: ['Architecture ideation', 'Product brainstorming', 'Quick frontend and API exploration'],
+    developmentWorkflow: 'It works best as a daily assistant for drafting, problem framing, rapid iteration, and technical communication across design and engineering.',
+    integrations: 'API usage, prompt engineering, custom GPT workflows, product assistants, role-based agents.',
+    emergingConcepts: ['Human-in-the-loop workflows', 'LLM UX', 'Structured AI interaction'],
   },
   {
-    name: 'OpenAI',
+    name: 'OpenAI Models',
     short: 'OA',
-    category: 'Model Platform',
-    accent: 'linear-gradient(135deg, rgba(144,164,255,0.20), rgba(68,93,218,0.40))',
-    whatItIs: 'OpenAI is the ecosystem of large language models and APIs that powers many modern AI experiences, from chat to tool calling to structured reasoning workflows.',
-    whatIKnow: 'I understand the model ecosystem, API composition patterns, safety and reliability considerations, and how to reason about model quality versus task fit.',
-    howUsed: 'It is used for AI product features, developer tooling, summarisation, classification, and agentic interaction design in modern applications.',
-    experience: 'Conceptual and practical understanding of the platform’s model families and integration patterns, with emphasis on thoughtful system design.',
-    examples: [
-      'Embedding AI into developer tools and product workflows.',
-      'API-driven chat and reasoning experiences with structured outputs.',
-      'Building AI-powered features with guardrails and evaluation in mind.'
-    ]
+    category: 'Foundation Models',
+    accent: 'linear-gradient(135deg, rgba(146,165,255,0.2), rgba(64,89,179,0.42))',
+    overview: 'OpenAI models provide a broad ecosystem of foundation models used for chat, reasoning, tool calling, and incorporation into production-grade AI products.',
+    coreCapabilities: ['Reasoning models', 'Function calling', 'Structured outputs', 'API-first integration'],
+    whatIUnderstand: 'I understand how model selection, prompt design, tool integration, and safety patterns affect product quality and reliability in real-world AI systems.',
+    practicalApplications: ['AI copilots for internal tools', 'Summarisation and data extraction', 'Intelligent automation in product workflows'],
+    developmentWorkflow: 'They fit into the broader AI stack when I need dependable API infrastructure, model flexibility, and the ability to build human-facing AI features safely.',
+    integrations: 'OpenAI API, function calling, embeddings, retrieval pipelines, moderation and guardrails.',
+    emergingConcepts: ['Agentic AI', 'Context engineering', 'AI product patterns'],
   },
   {
     name: 'Google Antigravity',
     short: 'AG',
     category: 'AI Workflow',
-    accent: 'linear-gradient(135deg, rgba(168,99,255,0.18), rgba(92,64,190,0.42))',
-    whatItIs: 'Google Antigravity represents the direction of AI-assisted creative and technical workflow experimentation, bridging prototyping, reasoning, and product tooling.',
-    whatIKnow: 'I follow the emerging AI workflow patterns that emphasize experimentation, rapid prototyping, and model integration across multiple interfaces and tools.',
-    howUsed: 'It is relevant for creative AI workflows, rapid ideation, and product exploration where speed and experimentation matter more than rigid process.',
-    experience: 'I understand the concept and its relevance in modern AI experimentation, but I would treat it as part of the broader ecosystem rather than a single isolated toolchain.',
-    examples: [
-      'AI-assisted prototype exploration and user experience ideation.',
-      'Rapid concept generation around AI-native product patterns.',
-      'Experimentation in cross-tool AI workflow design.'
-    ]
+    accent: 'linear-gradient(135deg, rgba(174,119,255,0.2), rgba(92,64,191,0.45))',
+    overview: 'Google Antigravity reflects the growing direction of AI-assisted product and engineering workflows where experimentation, orchestration, and agentic execution are tightly connected.',
+    coreCapabilities: ['Workflow experimentation', 'Rapid prototyping', 'AI-assisted orchestration', 'Product exploration'],
+    whatIUnderstand: 'I understand Antigravity as part of a larger shift toward AI-native software workflows: faster iteration, lower friction, and more autonomous tooling around product development.',
+    practicalApplications: ['AI-driven prototyping', 'Experimentation with product ideas', 'Cross-tool creative and technical workflows'],
+    developmentWorkflow: 'It is especially relevant when I want to move quickly from concept to working prototype while keeping AI tools embedded in the development process.',
+    integrations: 'AI workflow tooling, prompt-driven experiments, content generation loops, product prototyping tools.',
+    emergingConcepts: ['Agentic AI', 'Autonomous AI agents', 'AI-native product loops'],
   },
   {
     name: 'Cursor AI',
     short: 'CU',
     category: 'AI Editor',
-    accent: 'linear-gradient(135deg, rgba(110,130,255,0.18), rgba(53,78,150,0.40))',
-    whatItIs: 'Cursor AI is an AI-first code editor that brings context-aware code generation, editing, and project understanding into the development workflow.',
-    whatIKnow: 'I understand the appeal of editor-integrated AI for code iteration, debugging shortcuts, and reducing friction during implementation. I value the way it changes the development loop.',
-    howUsed: 'It is used for code generation, refactoring, repository-aware assistance, and accelerating iteration in both greenfield and existing codebases.',
-    experience: 'Hands-on familiarity with AI-assisted editing workflows and the practical benefits they bring to speed, clarity, and code exploration.',
-    examples: [
-      'Context-aware code generation inside the editor.',
-      'Rapid code refactors and debugging assistance.',
-      'Repository exploration with AI-backed implementation support.'
-    ]
+    accent: 'linear-gradient(135deg, rgba(120,133,255,0.2), rgba(56,77,163,0.42))',
+    overview: 'Cursor AI is an AI-native editor that brings codebase context, agentic assistance, and code generation directly into the development environment.',
+    coreCapabilities: ['Context-aware coding', 'Refactoring support', 'Codebase understanding', 'Agent mode assistance'],
+    whatIUnderstand: 'I understand how AI-first editors change the programming loop by reducing context switching and accelerating implementation through repository-aware assistance.',
+    practicalApplications: ['Rapid feature implementation', 'Code exploration and refactoring', 'Debugging with project context'],
+    developmentWorkflow: 'Cursor is useful when I want AI to operate with the broader codebase context in mind, not just single-file suggestions.',
+    integrations: 'Editor integrations, repo indexing, code generation, refactor loops, agentic development workflows.',
+    emergingConcepts: ['AI-assisted software engineering', 'Agentic coding', 'Context engineering'],
   },
   {
     name: 'GitHub Copilot',
     short: 'GH',
     category: 'Developer Copilot',
-    accent: 'linear-gradient(135deg, rgba(172,172,172,0.18), rgba(78,82,88,0.42))',
-    whatItIs: 'GitHub Copilot is an AI coding assistant embedded in developer workflows to help with code completion, explanation, and task acceleration.',
-    whatIKnow: 'I understand how Copilot fits into everyday engineering work, especially for boilerplate, API matching, refactoring support, and quick implementation suggestions.',
-    howUsed: 'It is used to improve velocity in day-to-day development while still requiring human judgment for correctness, architecture, and edge cases.',
-    experience: 'Practical experience with AI-assisted coding workflows and an understanding of where they help most in a modern dev environment.',
-    examples: [
-      'Code completion and boilerplate generation.',
-      'Refactor assistance and implementation speedups.',
-      'Code explanation and architecture-oriented support during delivery.'
-    ]
+    accent: 'linear-gradient(135deg, rgba(180,180,180,0.2), rgba(100,104,108,0.42))',
+    overview: 'GitHub Copilot is a developer assistant for code completion, explanation, review support, and day-to-day implementation acceleration in mainstream engineering workflows.',
+    coreCapabilities: ['Inline completion', 'Code suggestions', 'Code explanation', 'Review assistance'],
+    whatIUnderstand: 'I understand its value in reducing repetitive work and speeding up boilerplate generation, while recognizing that architecture and correctness still depend on human judgment.',
+    practicalApplications: ['Code generation and scaffolding', 'Refactor acceleration', 'Rapid onboarding assistance'],
+    developmentWorkflow: 'It fits naturally into the standard engineering loop as a fast assistant for implementation and iteration, without replacing design and system awareness.',
+    integrations: 'VS Code, GitHub, chat-based code assistance, pull request review workflows, editor tooling.',
+    emergingConcepts: ['AI-assisted software engineering', 'Human-in-the-loop workflows'],
   },
   {
     name: 'Groq',
     short: 'GR',
     category: 'Inference',
-    accent: 'linear-gradient(135deg, rgba(255,210,120,0.18), rgba(180,120,35,0.42))',
-    whatItIs: 'Groq provides high-speed inference infrastructure optimized for low-latency language model execution and real-time AI application experiences.',
-    whatIKnow: 'I know the importance of inference speed, throughput, and latency in production AI workloads. I understand why low-latency models matter for interactive tools and APIs.',
-    howUsed: 'It is relevant for applications requiring fast response times, AI-powered assistants, and real-time or near-real-time inference at scale.',
-    experience: 'Conceptual understanding of inference architecture and practical awareness of how latency and hardware choice affect AI experience quality.',
-    examples: [
-      'Low-latency chat experiences for AI products.',
-      'Realtime AI-powered interactive tools and assistants.',
-      'Fast prototyping for time-sensitive AI workflows.'
-    ]
+    accent: 'linear-gradient(135deg, rgba(255,214,128,0.2), rgba(185,132,45,0.42))',
+    overview: 'Groq focuses on high-speed inference infrastructure for LLMs, making low-latency AI experiences more practical at scale.',
+    coreCapabilities: ['Low-latency inference', 'Fast responses', 'API-based LLM serving', 'High-throughput generation'],
+    whatIUnderstand: 'I understand why latency matters so much in AI product experience. Groq is relevant when application responsiveness matters as much as model capability.',
+    practicalApplications: ['Realtime AI assistants', 'Time-sensitive LLM apps', 'Fast interactive product experiences'],
+    developmentWorkflow: 'It is used when the product needs near-real-time interaction and I want to reduce the delay between user input and model output.',
+    integrations: 'LLM APIs, real-time AI apps, chat surfaces, high-speed inference pipelines.',
+    emergingConcepts: ['Low-latency AI', 'Real-time agent systems'],
   },
   {
     name: 'Ollama',
     short: 'OL',
     category: 'Local AI',
-    accent: 'linear-gradient(135deg, rgba(255,139,109,0.18), rgba(204,90,58,0.42))',
-    whatItIs: 'Ollama makes it easy to run open-source local models on a machine for privacy-minded AI experimentation and private workflows.',
-    whatIKnow: 'I understand the value of local inference for experimentation, offline work, privacy-aware tooling, and evaluating open models without depending on cloud APIs.',
-    howUsed: 'It is used for local test environments, model benchmarking, private prototypes, and AI workflows that need control over data and inference cost.',
-    experience: 'Practical experimentation with running local models and understanding the trade-offs between local inference and hosted model services.',
-    examples: [
-      'Running open-source models locally for prototyping.',
-      'Private AI tooling without external API dependencies.',
-      'Model evaluation and experimentation in a controlled environment.'
-    ]
+    accent: 'linear-gradient(135deg, rgba(255,170,125,0.2), rgba(206,102,60,0.42))',
+    overview: 'Ollama makes it easy to run open-source models locally, enabling privacy-focused experimentation and controlled AI execution environments.',
+    coreCapabilities: ['Local model execution', 'Model management', 'Privacy-first workflows', 'Offline experimentation'],
+    whatIUnderstand: 'I understand the value of local inference for testing, privacy-sensitive work, and evaluating open-source models without depending on a cloud service.',
+    practicalApplications: ['Private AI prototyping', 'Local assistants', 'Model benchmarking and experimentation'],
+    developmentWorkflow: 'It is especially useful when I need flexibility, data control, or a local sandbox for testing open-model pipelines.',
+    integrations: 'Local model runtime, API wrappers, experimentation environments, private AI tooling.',
+    emergingConcepts: ['Local-first AI', 'Privacy-preserving workflows'],
   },
   {
     name: 'LangChain',
     short: 'LC',
     category: 'AI Framework',
-    accent: 'linear-gradient(135deg, rgba(122,181,255,0.18), rgba(43,117,177,0.42))',
-    whatItIs: 'LangChain is a framework for building LLM-powered applications, chaining model calls, tools, memory, and retrieval into structured application flows.',
-    whatIKnow: 'I understand the abstractions around chains, prompts, memory, tools, and retrieval. I know how it helps structure AI app logic and reduce ad hoc orchestration.',
-    howUsed: 'It is used to build assistants, RAG systems, and agentic tools that connect language models to data sources, external tools, and workflows.',
-    experience: 'Strong conceptual knowledge of the framework and practical workflow understanding for composing AI feature logic into maintainable systems.',
-    examples: [
-      'RAG systems for grounded knowledge retrieval.',
-      'Tool-using AI assistants and agent workflows.',
-      'Structured orchestration across prompts, retrieval, and tools.'
-    ]
+    accent: 'linear-gradient(135deg, rgba(130,178,255,0.2), rgba(52,119,190,0.42))',
+    overview: 'LangChain is a framework for building LLM applications by chaining prompts, tools, retrieval logic, and external integrations into a coherent workflow.',
+    coreCapabilities: ['Prompt chaining', 'Tool calling', 'Retrieval', 'Memory and orchestration'],
+    whatIUnderstand: 'I understand LangChain as a practical framework for structuring AI applications that connect models to real data and tools in a maintainable way.',
+    practicalApplications: ['RAG systems', 'AI assistant products', 'Multi-step reasoning workflows'],
+    developmentWorkflow: 'It helps when I need to move from a single prompt to a system with retrieval, actions, context handling, and repeatable application logic.',
+    integrations: 'Models, vector stores, tool APIs, retrieval pipelines, memory systems.',
+    emergingConcepts: ['Context engineering', 'Retrieval-augmented generation', 'Agentic workflows'],
   },
   {
     name: 'LangGraph',
     short: 'LG',
     category: 'Agent Orchestration',
-    accent: 'linear-gradient(135deg, rgba(126,243,205,0.16), rgba(42,179,140,0.42))',
-    whatItIs: 'LangGraph is a graph-based orchestration framework for building stateful, multi-step AI agents and workflows with clear control flow.',
-    whatIKnow: 'I understand the concept of graph-based agent orchestration, state transition management, branching reasoning paths, and how to model reliable AI workflows.',
-    howUsed: 'It is used for agentic systems that require memory, decisions, tool calls, and structured workflow execution across multiple steps.',
-    experience: 'Conceptual understanding of workflow orchestration patterns and how they relate to robust AI applications and agent systems.',
-    examples: [
-      'Stateful multi-step AI agents with branching logic.',
-      'Tool use orchestration and turn-based reasoning systems.',
-      'Complex AI workflows with checkpoints and decision nodes.'
-    ]
+    accent: 'linear-gradient(135deg, rgba(130,244,205,0.18), rgba(43,170,135,0.42))',
+    overview: 'LangGraph models agent workflows as directed graphs, allowing stateful execution paths, branching logic, and multi-step decision-making for AI systems.',
+    coreCapabilities: ['Graph orchestration', 'Stateful workflows', 'Tool use chains', 'Multi-step agent logic'],
+    whatIUnderstand: 'I understand the importance of graph-based orchestration for building robust AI agents with memory, branching workflows, and explicit control over execution states.',
+    practicalApplications: ['Multi-agent research systems', 'Autonomous task workflows', 'Operational AI pipelines'],
+    developmentWorkflow: 'It is valuable when the workflow must be controlled, observable, and reliable instead of a single flat prompt interaction.',
+    integrations: 'Agent state management, tool execution graphs, decision nodes, AI operation loops.',
+    emergingConcepts: ['Multi-Agent Systems', 'Stateful agents', 'Autonomous AI agents'],
   },
   {
     name: 'Model Context Protocol (MCP)',
     short: 'MCP',
     category: 'Protocol',
-    accent: 'linear-gradient(135deg, rgba(255,196,138,0.18), rgba(176,118,46,0.42))',
-    whatItIs: 'Model Context Protocol (MCP) is an open standard for connecting AI models to tools, resources, and external context in a structured, interoperable way.',
-    whatIKnow: 'I understand the architecture behind contextual tool exposure, resource integration, and the idea of letting models operate over real tools without brittle custom glue.',
-    howUsed: 'It is used to connect LLM agents to filesystems, APIs, documentation, and operational tools while standardising the context model.',
-    experience: 'Conceptual and implementation-level understanding of how MCP fits into modern AI tooling ecosystems, especially for context-aware systems.',
-    examples: [
-      'Connecting AI models to external tools and resources.',
-      'Tool calling and resource integration for context-aware assistants.',
-      'Standardising AI-to-system communication in developer tools.'
-    ]
+    accent: 'linear-gradient(135deg, rgba(255,206,130,0.2), rgba(178,116,43,0.42))',
+    overview: 'MCP standardizes how AI systems connect with tools, resources, prompts, and external context to enable more interoperable and context-aware interactions.',
+    coreCapabilities: ['Standardized tool access', 'Context integration', 'Resource exposure', 'AI-to-system connectivity'],
+    whatIUnderstand: 'I understand MCP as a foundational layer for moving beyond brittle custom integrations and toward a cleaner, consistent way for AI systems to discover and use tools.',
+    practicalApplications: ['AI tools connected to local systems', 'Developer intelligence surfaces', 'Context-aware knowledge assistants'],
+    developmentWorkflow: 'It fits modern AI architecture when the goal is to connect models to real tools and data in a structured, reusable way.',
+    integrations: 'APIs, file systems, developer tools, context providers, AI-native runtime systems.',
+    emergingConcepts: ['Context engineering', 'AI tool interoperability', 'Tool calling'],
   },
   {
-    name: 'n8n',
+    name: 'n8n AI Automation',
     short: 'N8',
     category: 'Automation',
-    accent: 'linear-gradient(135deg, rgba(98,160,255,0.18), rgba(58,87,163,0.42))',
-    whatItIs: 'n8n is a workflow automation tool for connecting services, APIs, and event-driven processes in a low-code yet extensible way.',
-    whatIKnow: 'I understand the value of workflow automation for operational efficiency, AI integrations, and connecting fragmented tools into coherent internal systems.',
-    howUsed: 'It is used to automate AI triggers, data pipelines, notifications, and service orchestration around modern product and internal workflows.',
-    experience: 'Practical awareness of automation-first thinking and how it complements AI-native development in real business environments.',
-    examples: [
-      'Connecting AI tools to forms, databases, and notifications.',
-      'Workflow automation for internal operations and content pipelines.',
-      'Event-driven orchestration across business systems.'
-    ]
+    accent: 'linear-gradient(135deg, rgba(109,152,255,0.2), rgba(61,90,183,0.42))',
+    overview: 'n8n is a workflow automation platform for connecting services, APIs, and AI triggers in a low-code environment that can power operational automation.',
+    coreCapabilities: ['Workflow automation', 'API orchestration', 'Event-driven logic', 'AI trigger integration'],
+    whatIUnderstand: 'I understand how workflow automation complements AI: it connects AI outputs to real systems, business logic, and operational pipelines without custom glue code everywhere.',
+    practicalApplications: ['Business process automation', 'AI-powered data pipelines', 'Service orchestration across tools'],
+    developmentWorkflow: 'It is useful when multiple ecosystems need to work together and AI is only one part of a larger automation layer.',
+    integrations: 'APIs, cron jobs, webhooks, databases, AI services, internal business systems.',
+    emergingConcepts: ['Agentic AI', 'AI automation', 'Human-in-the-loop workflows'],
   },
   {
     name: 'ElevenLabs',
     short: 'EL',
     category: 'Voice AI',
-    accent: 'linear-gradient(135deg, rgba(255,133,166,0.18), rgba(165,65,112,0.42))',
-    whatItIs: 'ElevenLabs is a voice AI platform specialising in realistic text-to-speech, voice cloning, and expressive audio generation for product experiences.',
-    whatIKnow: 'I understand the role of voice AI in product design, accessibility, and immersive user experiences, plus the technical trade-offs around realism and control.',
-    howUsed: 'It is used for voice interfaces, narration, content production, and conversational experiences where sound quality and naturalism matter.',
-    experience: 'Conceptual understanding of voice AI and its product impact, especially in storytelling, assistance, and human-centred interfaces.',
-    examples: [
-      'Narration and voiceovers for product experiences.',
-      'Voice-enabled interfaces and AI assistants.',
-      'Audio generation for content and accessibility use cases.'
-    ]
+    accent: 'linear-gradient(135deg, rgba(255,142,171,0.2), rgba(172,78,115,0.42))',
+    overview: 'ElevenLabs focuses on realistic voice generation, speech synthesis, and audio experiences that make AI more natural in conversational products.',
+    coreCapabilities: ['Text-to-speech', 'Voice cloning', 'Audio generation', 'Conversational sound design'],
+    whatIUnderstand: 'I understand the importance of natural voice interfaces, accessibility, and product experience quality when AI communicates through sound rather than only text.',
+    practicalApplications: ['Voice-based assistants', 'Narration and content production', 'Accessible product experiences'],
+    developmentWorkflow: 'It fits product work where voice quality, personality, and clarity matter more than raw text-only flows.',
+    integrations: 'Speech APIs, audio generation systems, voice interfaces, accessibility layers.',
+    emergingConcepts: ['Human-in-the-loop workflows', 'Conversational AI'],
   },
   {
     name: 'Hugging Face',
     short: 'HF',
     category: 'Open Models',
-    accent: 'linear-gradient(135deg, rgba(229,183,103,0.18), rgba(145,102,40,0.42))',
-    whatItIs: 'Hugging Face is the ecosystem for open-source models, transformers, datasets, and model experimentation across machine learning workflows.',
-    whatIKnow: 'I understand the importance of open model access, ecosystem tooling, and experimentation in modern AI. It is an essential reference point for model evaluation and learning.',
-    howUsed: 'It supports experimentation with open-source models, model adapters, and the broader ML ecosystem for research prototyping and applied AI work.',
-    experience: 'Strong conceptual understanding and practical familiarity with the open model ecosystem and experimentation workflows.',
-    examples: [
-      'Experimenting with transformer models and open-source AI stacks.',
-      'Model evaluation, fine-tuning exploration, and benchmarking.',
-      'Rapid prototyping across open model libraries and tooling.'
-    ]
+    accent: 'linear-gradient(135deg, rgba(227,195,120,0.2), rgba(145,102,39,0.42))',
+    overview: 'Hugging Face is the open-source AI ecosystem for models, datasets, Transformers, and experimentation across machine learning and LLM workflows.',
+    coreCapabilities: ['Model discovery', 'Open-source models', 'Transformers', 'Inference tooling'],
+    whatIUnderstand: 'I understand the ecosystem as a central place for open models, research experimentation, and practical evaluation of what is possible outside closed proprietary stacks.',
+    practicalApplications: ['Model experimentation', 'Open-source AI prototyping', 'Research and benchmarking'],
+    developmentWorkflow: 'It is useful when I want to evaluate models quickly, understand the broader modeling ecosystem, and prototype ideas without committing to one vendor-only approach.',
+    integrations: 'Transformers, open-source models, inference APIs, dataset experimentation workflows.',
+    emergingConcepts: ['Open models', 'Model evaluation', 'AI experimentation'],
   },
   {
     name: 'Perplexity AI',
     short: 'PX',
     category: 'Research AI',
-    accent: 'linear-gradient(135deg, rgba(113,214,165,0.18), rgba(36,116,96,0.42))',
-    whatItIs: 'Perplexity AI focuses on AI-powered search and research workflows, combining retrieval, summarisation, and answer synthesis from live information sources.',
-    whatIKnow: 'I understand the value of AI-powered research in accelerating discovery, surface evaluation, and synthesis of dispersed information using retrieval-first patterns.',
-    howUsed: 'It is used for research workflows, competitive analysis, and rapid synthesis of public information and product context.',
-    experience: 'Practical awareness of its role in modern research workflows, with a clear understanding of how it complements more structured engineering and product research methods.',
-    examples: [
-      'AI-assisted research and idea synthesis.',
-      'Fast information gathering for product and technical exploration.',
-      'Summarisation of public references and current industry trends.'
-    ]
+    accent: 'linear-gradient(135deg, rgba(116,214,171,0.2), rgba(39,119,96,0.42))',
+    overview: 'Perplexity AI is built around AI-powered research and answer synthesis, combining retrieval and summarisation to surface grounded responses from live information.',
+    coreCapabilities: ['AI search', 'Source-grounded answers', 'Research synthesis', 'Web retrieval'],
+    whatIUnderstand: 'I understand the value of AI research assistants for discovering material quickly, validating assumptions, and summarizing large amounts of public information into actionable insight.',
+    practicalApplications: ['Product research', 'Competitive analysis', 'Rapid fact discovery and synthesis'],
+    developmentWorkflow: 'It fits exploration-heavy workflows where gathering and understanding information quickly matters more than narrow algorithmic optimization.',
+    integrations: 'Web search, retrieval flows, summarisation pipelines, research workflows.',
+    emergingConcepts: ['AI-powered research', 'Grounded answers', 'Source discovery'],
   },
   {
     name: 'Windsurf',
     short: 'WS',
     category: 'AI IDE',
-    accent: 'linear-gradient(135deg, rgba(115,91,255,0.18), rgba(84,60,180,0.42))',
-    whatItIs: 'Windsurf is an AI-driven development environment that blends editor tooling, context awareness, and workflow acceleration to support modern coding teams.',
-    whatIKnow: 'I understand the value of AI-first IDE experiences for reducing context switching, accelerating code generation, and improving developer flow in complex environments.',
-    howUsed: 'It is used for higher-velocity code editing, idea exploration, and reducing the friction between engineering intent and implementation.',
-    experience: 'Conceptual familiarity with AI-native IDE experiences and how they reshape the day-to-day engineering loop.',
-    examples: [
-      'AI-assisted development flows inside the editor.',
-      'Contextual code generation and production iteration.',
-      'Reducing the friction of complex implementation tasks.'
-    ]
+    accent: 'linear-gradient(135deg, rgba(130,110,255,0.2), rgba(84,61,185,0.42))',
+    overview: 'Windsurf is an AI-native development environment designed to improve coding flow, reduce context switching, and support agentic development inside the editor.',
+    coreCapabilities: ['AI-native coding environment', 'Context-aware editing', 'Workflow acceleration', 'Agentic task support'],
+    whatIUnderstand: 'I understand Windsurf as part of the broader shift toward AI-first coding environments that combine editor intelligence, execution support, and project memory.',
+    practicalApplications: ['Rapid coding iteration', 'Feature building and debugging', 'AI-assisted development with project context'],
+    developmentWorkflow: 'It works especially well when I want an editor that understands my flow, assists with execution, and helps reduce the friction of implementing in complex systems.',
+    integrations: 'AI-assisted IDE workflows, repo-aware tooling, agentic coding loops, dev environment acceleration.',
+    emergingConcepts: ['Agentic AI', 'AI-native development environments', 'AI-assisted software engineering'],
   }
 ]
 
 const activeToolName = ref('Google Gemini')
-
-const activeTool = computed(() => aiTools.find((tool) => tool.name === activeToolName.value) ?? null)
 
 function toggleTool(name) {
   activeToolName.value = activeToolName.value === name ? null : name

@@ -8,13 +8,18 @@ export function useScrollAnimation() {
   let lenis
 
   function initLenis() {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduceMotion) return
+
     lenis = new Lenis({
-      duration: 1.1,
+      duration: 0.72,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smooth: true,
-      mouseMultiplier: 1,
-      touchMultiplier: 2,
-      wheelMultiplier: 1,
+      smoothWheel: true,
+      syncTouch: true,
+      touchMultiplier: 1.1,
+      wheelMultiplier: 0.9,
+      mouseMultiplier: 0.9,
       infinite: false
     })
     gsap.ticker.add((time) => lenis.raf(time * 1000))
@@ -42,7 +47,7 @@ export function useScrollAnimation() {
         if (!target) return
         lenis.scrollTo(target, {
           offset: -80,
-          duration: 1.6,
+          duration: 0.9,
           easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
         })
         const navLinks = document.getElementById('nav-links')
@@ -64,9 +69,10 @@ export function useScrollAnimation() {
   }
 
   function initCustomCursor() {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const customCursor = document.getElementById('custom-cursor')
     const cursorFollower = document.getElementById('cursor-follower')
-    if (!customCursor || !cursorFollower) return
+    if (!customCursor || !cursorFollower || reduceMotion) return
 
     let curX = window.innerWidth / 2, curY = window.innerHeight / 2
     let folX = curX, folY = curY
@@ -76,11 +82,11 @@ export function useScrollAnimation() {
       curX = e.clientX
       curY = e.clientY
       gsap.set(customCursor, { x: curX, y: curY })
-    })
+    }, { passive: true })
 
     const followCursor = () => {
-      folX += (curX - folX) * 0.15
-      folY += (curY - folY) * 0.15
+      folX += (curX - folX) * 0.12
+      folY += (curY - folY) * 0.12
       gsap.set(cursorFollower, { x: folX, y: folY })
       requestAnimationFrame(followCursor)
     }
@@ -144,22 +150,26 @@ export function useScrollAnimation() {
   }
 
   function initMagneticButtons() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
     document.querySelectorAll('.btn-primary, .btn-outline').forEach((btn) => {
       btn.style.willChange = 'transform'
-      const setX = gsap.quickTo(btn, 'x', { duration: 0.35, ease: 'power3.out' })
-      const setY = gsap.quickTo(btn, 'y', { duration: 0.35, ease: 'power3.out' })
+      const setX = gsap.quickTo(btn, 'x', { duration: 0.18, ease: 'power3.out' })
+      const setY = gsap.quickTo(btn, 'y', { duration: 0.18, ease: 'power3.out' })
       btn.addEventListener('mousemove', function (e) {
         const rect = this.getBoundingClientRect()
-        setX((e.clientX - (rect.left + rect.width / 2)) * 0.15)
-        setY((e.clientY - (rect.top + rect.height / 2)) * 0.15)
+        setX((e.clientX - (rect.left + rect.width / 2)) * 0.12)
+        setY((e.clientY - (rect.top + rect.height / 2)) * 0.12)
       }, { passive: true })
       btn.addEventListener('mouseleave', function () {
-        gsap.to(this, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1, 0.5)' })
+        gsap.to(this, { x: 0, y: 0, duration: 0.28, ease: 'power3.out' })
       })
     })
   }
 
   function attachTilt(selector, strength, dur) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
     document.querySelectorAll(selector).forEach((el) => {
       el.style.willChange = 'transform'
       el.style.transformPerspective = '800px'
@@ -199,54 +209,66 @@ export function useScrollAnimation() {
   }
 
   function runHeroAnimations() {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduceMotion) {
+      gsap.set('.hero-title .char-wrap, #hero-desc, #hero-actions, .hero-profile-wrapper', { clearProps: 'all' })
+      return
+    }
+
     const tl = gsap.timeline({ defaults: { ease: 'power2.out' } })
     tl.fromTo(
       '.hero-title .char-wrap',
-      { y: '120%', opacity: 0, filter: 'blur(8px)', rotateX: -90, transformOrigin: 'top center' },
-      { y: '0%', opacity: 1, filter: 'blur(0px)', rotateX: 0, duration: 2.0, stagger: 0.08, ease: 'power2.out' }
+      { y: '20%', opacity: 0, filter: 'blur(6px)', rotateX: -30, transformOrigin: 'top center' },
+      { y: '0%', opacity: 1, filter: 'blur(0px)', rotateX: 0, duration: 0.8, stagger: 0.04, ease: 'power2.out' }
     )
-      .fromTo('#hero-desc', { opacity: 0, y: 30, filter: 'blur(4px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1 }, '-=1.0')
-      .fromTo('#hero-actions', { opacity: 0, y: 20, filter: 'blur(4px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.8 }, '-=0.8')
+      .fromTo('#hero-desc', { opacity: 0, y: 18, filter: 'blur(4px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.7 }, '-=0.6')
+      .fromTo('#hero-actions', { opacity: 0, y: 12, filter: 'blur(4px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.5 }, '-=0.45')
 
-    gsap.set('.hero-profile-wrapper', { opacity: 0, scale: 0.95 })
+    gsap.set('.hero-profile-wrapper', { opacity: 0, scale: 0.97 })
     gsap.to('.hero-profile-wrapper', {
-      opacity: 1, scale: 1, duration: 2.5, ease: 'expo.out', delay: 0.4,
+      opacity: 1, scale: 1, duration: 0.9, ease: 'power3.out', delay: 0.2,
       onComplete: () => gsap.set('.hero-profile-wrapper', { clearProps: 'opacity,scale' })
     })
 
     gsap.to('.hero-content', {
-      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 },
-      y: -120,
-      opacity: 0.4
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.7 },
+      y: -70,
+      opacity: 0.7
     })
   }
 
   function initSectionReveals() {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduceMotion) {
+      gsap.set('section', { clearProps: 'opacity,transform' })
+      return
+    }
+
     document.querySelectorAll('section').forEach((section) => {
       if (section.classList.contains('hero')) return
       gsap.fromTo(
         section,
-        { opacity: 0, y: 40 },
+        { opacity: 0, y: 18 },
         {
-          opacity: 1, y: 0, duration: 1.2, ease: 'power2.out',
-          scrollTrigger: { trigger: section, start: 'top 85%', once: true }
+          opacity: 1, y: 0, duration: 0.7, ease: 'power2.out',
+          scrollTrigger: { trigger: section, start: 'top 88%', once: true }
         }
       )
     })
 
     document.querySelectorAll('.project-img-wrap img').forEach((img) => {
       gsap.to(img, {
-        yPercent: 15,
+        yPercent: 8,
         ease: 'none',
-        scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true }
+        scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.8 }
       })
     })
 
     document.querySelectorAll('.project-row').forEach((row) => {
       gsap.fromTo(
         row,
-        { y: 80, opacity: 0 },
-        { y: 0, opacity: 1, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: row, start: 'top 82%' } }
+        { y: 24, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: row, start: 'top 86%' } }
       )
     })
 

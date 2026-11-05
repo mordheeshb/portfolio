@@ -18,7 +18,6 @@
 * { box-sizing: border-box; }
 
 html {
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   min-width: 320px;
 }
@@ -616,299 +615,174 @@ section {
 }
 
 .ai-tools-section {
-  padding-top: 4.5rem;
+  padding: 4rem 0 6rem;
 }
 
-.ai-tools-shell {
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  gap: 2.3rem;
-  align-items: center;
-}
-
-.ai-showcase-preview {
-  position: relative;
-}
-
-.preview-surface {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 520px;
-  border: 1px solid rgba(23, 23, 23, 0.18);
-  border-radius: 2rem;
-  background: #111111;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02);
-  overflow: hidden;
-}
-
-.preview-surface::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at center, rgba(255,255,255,0.09), transparent 48%);
-  opacity: 0.7;
-}
-
-.preview-grid {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  width: min(78%, 420px);
-  transform: rotate(-10deg);
-}
-
-.preview-chip {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  border-radius: 1.15rem;
-  border: 1px solid rgba(255,255,255,0.18);
-  background: rgba(255,255,255,0.03);
-  color: rgba(255,255,255,0.8);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  transition: transform 0.5s ease, border-color 0.35s ease, background 0.35s ease, opacity 0.35s ease;
-  animation: floatUp 1s ease both;
-  animation-delay: var(--delay);
-}
-
-.preview-chip.active {
-  border-color: rgba(255,255,255,0.42);
-  background: rgba(255,255,255,0.08);
-  transform: scale(1.04);
-}
-
-.preview-badge {
-  position: absolute;
-  left: 50%;
-  bottom: 2.8rem;
-  z-index: 1;
-  transform: translateX(-50%);
-  display: inline-grid;
-  place-items: center;
-  width: 5.2rem;
-  height: 5.2rem;
-  border: 1px solid rgba(255,255,255,0.18);
-  border-radius: 1.3rem;
-  background: rgba(255,255,255,0.03);
-  color: rgba(255,255,255,0.85);
-  font-family: var(--font-display);
-  font-size: 1.8rem;
-  letter-spacing: -0.08em;
-}
-
-.ai-tools-panel {
-  padding: 2.2rem 1.8rem 1.5rem;
-  border: 1px solid var(--line);
-  border-radius: 2rem;
-  background: rgba(255,255,255,0.08);
-  box-shadow: 0 18px 50px rgba(23,23,23,0.04);
-}
-
-.ai-tools-header {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  margin-bottom: 0.65rem;
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.56rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-.meta-divider {
-  opacity: 0.6;
-}
-
-.ai-tools-title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(3rem, 5vw, 5.1rem);
-  line-height: 0.92;
-  letter-spacing: -0.07em;
-  color: var(--text);
-}
-
-.ai-tools-summary {
-  margin: 1.6rem 0 1.4rem;
-  color: var(--text-soft);
-  font-size: 1.05rem;
-  line-height: 1.7;
-}
-
-.tool-grid {
+.tools-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.8rem;
+  gap: 1rem;
 }
 
 .tool-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
   width: 100%;
-  padding: 0.75rem 0.8rem 0.9rem;
+  padding: 1rem 1.05rem 1.1rem;
   border: 1px solid var(--line);
-  border-radius: 1rem;
-  background: rgba(255,255,255,0.06);
+  border-radius: 1.35rem;
+  background: rgba(255, 255, 255, 0.04);
   color: var(--text);
   text-align: left;
   cursor: pointer;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, background 0.28s ease, box-shadow 0.28s ease;
+  transition: border-color 0.28s ease, transform 0.28s ease, background 0.28s ease;
 }
 
 .tool-card:hover,
 .tool-card:focus-visible {
-  transform: translateY(-2px);
-  border-color: rgba(23,23,23,0.2);
-  background: rgba(255,255,255,0.12);
-  box-shadow: 0 10px 18px rgba(23,23,23,0.04);
+  transform: translateY(-1px);
+  border-color: rgba(23, 23, 23, 0.18);
 }
 
 .tool-card.active {
-  border-color: rgba(23,23,23,0.26);
-  background: rgba(23,23,23,0.02);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(23, 23, 23, 0.18);
 }
 
-.tool-card-top {
+.tool-card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 100%;
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.9rem;
 }
 
-.tool-mark,
-.detail-mark {
+.tool-badge {
   display: inline-grid;
   place-items: center;
-  min-width: 2.25rem;
+  width: 2.25rem;
   height: 2.25rem;
-  padding: 0.1rem 0.5rem;
   border-radius: 0.7rem;
-  border: 1px solid rgba(23, 23, 23, 0.1);
-  color: rgba(23,23,23,0.88);
+  border: 1px solid rgba(23, 23, 23, 0.08);
   font-family: var(--font-mono);
-  font-size: 0.5rem;
+  font-size: 0.52rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  color: rgba(23, 23, 23, 0.9);
 }
 
-.expand-indicator {
-  font-size: 1.25rem;
-  color: var(--text-muted);
+.tool-toggle {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.3rem;
+  font-size: 1.8rem;
   line-height: 1;
+  color: var(--text-muted);
+  transition: transform 0.28s ease, color 0.28s ease;
+}
+
+.tool-card.active .tool-toggle {
+  transform: rotate(180deg);
+  color: var(--text);
 }
 
 .tool-category {
-  display: inline-block;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.8rem;
   font-family: var(--font-mono);
-  font-size: 0.52rem;
-  letter-spacing: 0.15em;
+  font-size: 0.56rem;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
 
-.tool-card h3 {
+.tool-name {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.2rem, 2vw, 1.6rem);
-  line-height: 1.05;
-  letter-spacing: -0.06em;
+  font-size: clamp(2.1rem, 2.8vw, 3.1rem);
+  line-height: 0.95;
+  letter-spacing: -0.07em;
+  font-weight: 500;
 }
 
-.tool-detail {
+.tool-details {
   max-height: 0;
-  opacity: 0;
   overflow: hidden;
-  transition: max-height 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, margin 0.35s ease;
+  opacity: 0;
+  transition: max-height 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, margin 0.28s ease;
   margin-top: 0;
 }
 
-.tool-detail.open {
-  max-height: 960px;
+.tool-details.open {
+  max-height: 1200px;
   opacity: 1;
-  margin-top: 1.2rem;
+  margin-top: 1.1rem;
 }
 
 .tool-detail-inner {
-  padding-top: 1.2rem;
+  padding-top: 1rem;
   border-top: 1px solid var(--line);
 }
 
-.detail-header {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
+.detail-group {
   margin-bottom: 1rem;
 }
 
-.detail-kicker {
-  display: block;
-  margin-bottom: 0.25rem;
-  font-family: var(--font-mono);
-  font-size: 0.52rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.detail-header h3 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.8rem, 3vw, 2.5rem);
-  line-height: 1;
-  letter-spacing: -0.06em;
-}
-
-.detail-block {
-  margin-top: 1rem;
+.detail-group:last-child {
+  margin-bottom: 0;
 }
 
 .detail-label {
-  display: inline-block;
+  display: block;
   margin-bottom: 0.45rem;
   font-family: var(--font-mono);
-  font-size: 0.54rem;
-  letter-spacing: 0.2em;
+  font-size: 0.56rem;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
 
-.detail-block p,
-.example-list {
+.detail-group p,
+.detail-list {
   margin: 0;
   color: var(--text-soft);
   line-height: 1.7;
+  font-size: 0.92rem;
 }
 
-.example-list {
-  padding-left: 1.2rem;
+.detail-list {
+  padding-left: 1.1rem;
 }
 
-.example-list li {
-  margin-bottom: 0.35rem;
+.detail-list li {
+  margin-bottom: 0.25rem;
   list-style: disc;
 }
 
-@keyframes floatUp {
-  0% {
-    opacity: 0;
-    transform: translateY(14px) scale(0.96);
+@media (max-width: 980px) {
+  .tools-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .ai-tools-section {
+    padding: 3.2rem 0 4rem;
   }
 
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
+  .tool-card {
+    padding: 0.8rem 0.8rem 0.9rem;
+    border-radius: 1.1rem;
+  }
+
+  .tool-badge {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .tool-name {
+    font-size: clamp(1.8rem, 8vw, 2.5rem);
+  }
+
+  .detail-group p,
+  .detail-list {
+    font-size: 0.88rem;
   }
 }
 
