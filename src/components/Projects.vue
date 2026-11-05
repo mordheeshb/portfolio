@@ -374,7 +374,7 @@ const aiTools = [
   }
 ]
 
-const activeToolName = ref('Google Gemini')
+const activeToolName = ref(null)
 
 function toggleTool(name) {
   activeToolName.value = activeToolName.value === name ? null : name

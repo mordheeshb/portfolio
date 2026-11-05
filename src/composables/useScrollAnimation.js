@@ -6,10 +6,11 @@ gsap.registerPlugin(ScrollTrigger)
 
 export function useScrollAnimation() {
   let lenis
+  let resizeHandler = null
 
   function initLenis() {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduceMotion) return
+    if (reduceMotion || lenis) return
 
     lenis = new Lenis({
       duration: 0.72,
@@ -250,8 +251,8 @@ export function useScrollAnimation() {
         section,
         { opacity: 0, y: 18 },
         {
-          opacity: 1, y: 0, duration: 0.7, ease: 'power2.out',
-          scrollTrigger: { trigger: section, start: 'top 88%', once: true }
+          opacity: 1, y: 0, duration: 0.45, ease: 'power2.out',
+          scrollTrigger: { trigger: section, start: 'top 94%', once: true }
         }
       )
     })
@@ -348,12 +349,26 @@ export function useScrollAnimation() {
     runHeroAnimations()
     initSectionReveals()
 
-    window.addEventListener('resize', () => ScrollTrigger.refresh())
+    if (!resizeHandler) {
+      resizeHandler = () => {
+        ScrollTrigger.refresh()
+        requestAnimationFrame(() => ScrollTrigger.refresh())
+      }
+    }
+
+    window.addEventListener('resize', resizeHandler)
+    window.addEventListener('load', () => requestAnimationFrame(() => ScrollTrigger.refresh()))
     ScrollTrigger.refresh()
   }
 
   function destroy() {
+    if (resizeHandler) {
+      window.removeEventListener('resize', resizeHandler)
+      resizeHandler = null
+    }
+
     lenis?.destroy()
+    lenis = null
     ScrollTrigger.getAll().forEach((t) => t.kill())
   }
 
