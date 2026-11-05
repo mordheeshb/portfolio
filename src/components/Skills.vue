@@ -1,28 +1,17 @@
 <template>
-  <div class="skills-bento">
-    <div
-      v-for="(row, i) in skillRows"
-      :key="i"
-      class="skill-pill-row"
-      :class="{ offset: row.offset }"
-    >
-      <span
-        v-for="skill in row.items"
-        :key="skill.name"
-        class="skill-pill"
-        :class="{ active: skill.active }"
-      >{{ skill.name }}</span>
-    </div>
-  </div>
-
-  <div class="about-badges">
-    <div class="badge" v-for="badge in badges" :key="badge.label">
-      <i :class="badge.icon"></i>
-      <span>{{ badge.label }}</span>
+  <div class="expertise-grid">
+    <div v-for="(area, index) in expertiseAreas" :key="area.name" class="expertise-card">
+      <div class="expertise-header">
+        <span class="expertise-index">{{ String(index + 1).padStart(2, '0') }}</span>
+        <h3>{{ area.name }}</h3>
+      </div>
+      <ul class="expertise-list">
+        <li v-for="item in area.items" :key="item">{{ item }}</li>
+      </ul>
     </div>
   </div>
 </template>
 
 <script setup>
-import { skillRows, badges } from '../data/skills.js'
+import { expertiseAreas } from '../data/skills.js'
 </script>

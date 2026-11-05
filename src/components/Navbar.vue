@@ -1,20 +1,26 @@
 <template>
-  <nav class="navbar" id="navbar">
-    <a href="#home" class="nav-brand"><span class="brand-text">M.</span></a>
+  <header class="navbar" id="navbar">
+    <a href="#home" class="nav-brand" aria-label="Go to home section">
+      <span class="brand-mark">M</span>
+      <span class="brand-text">Mordheeshvara</span>
+    </a>
 
-    <div class="nav-links" id="nav-links">
-      <a href="#about" class="nav-link" data-section="about">About Me</a>
-      <a href="#projects" class="nav-link" data-section="projects">Portfolio</a>
-      <a href="#tech-stack" class="nav-link">Services</a>
+    <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+      <a href="#about" class="nav-link" data-section="about">About</a>
+      <a href="#projects" class="nav-link" data-section="projects">Work</a>
+      <a href="#services" class="nav-link" data-section="services">Services</a>
+      <a href="#experience" class="nav-link" data-section="experience">Journey</a>
       <a href="#contact" class="nav-link" data-section="contact">Contact</a>
-    </div>
+    </nav>
 
-    <a href="#contact" class="btn-book-call">Book A Call <i class="fa-solid fa-arrow-up-right"></i></a>
+    <a href="#contact" class="btn-nav-cta">Let’s Talk</a>
 
     <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
+      <span></span>
+      <span></span>
+      <span></span>
     </button>
-  </nav>
+  </header>
 
   <div class="mobile-menu-overlay" id="mobile-overlay"></div>
 </template>

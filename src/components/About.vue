@@ -1,29 +1,35 @@
 <template>
   <section class="section-about" id="about">
-    <div class="container">
-      <div class="about-grid">
-        <div class="about-left">
-          <p class="section-eyebrow">WHO I AM</p>
-          <h2 class="section-title">
-            <span>THE STORY</span><br>
-            <span class="highlight-text">Behind the Code</span>
-          </h2>
-          <p class="about-desc">
-            I'm <strong>Mordheeshvara</strong> — a B.Tech student in Artificial Intelligence &amp; Data Science and a passionate Full Stack / AI Developer. I bring a strong academic and project foundation in machine learning, generative AI, cloud deployment, and full-stack web development.
-          </p>
-          <p class="about-desc">
-            Beyond technical training, I am calm under pressure, dependable, and a fast learner. My experience leading projects during hackathons, including being an SIH National Finalist, has sharpened my ability to deliver under tight deadlines. I am committed to writing clean, reliable code and contributing meaningfully to product teams.
-          </p>
-          <a href="Mordheeshvara_Resume.pdf" target="_blank" class="btn btn-secondary" id="btn-resume">
-            <span class="btn-text">DOWNLOAD DOSSIER</span>
-            <span class="btn-icon"><i class="fa-solid fa-file-pdf"></i></span>
-            <span class="btn-hover-bg"></span>
-          </a>
-        </div>
+    <div class="container about-layout">
+      <div class="about-copy">
+        <p class="section-eyebrow">About</p>
+        <h2 class="section-title">
+          <span>Thoughtful engineering</span>
+          <span class="highlight-text">for modern products.</span>
+        </h2>
 
-        <div class="about-right">
-          <Skills />
+        <p class="about-desc">
+          I’m <strong>Mordheeshvara</strong>, a software engineer with a strong focus on AI, product development, and full-stack systems. My work sits at the intersection of clean code, practical product thinking, and modern interfaces that people can actually use.
+        </p>
+
+        <p class="about-desc">
+          I enjoy building tools that remove friction — whether that means designing elegant web experiences, integrating AI workflows, or creating backend systems that scale with confidence. My approach is simple: ship with clarity, design with intent, and keep solving for the real user.
+        </p>
+
+        <div class="about-meta">
+          <div>
+            <span class="meta-label">Focus</span>
+            <strong>AI + product engineering</strong>
+          </div>
+          <div>
+            <span class="meta-label">Approach</span>
+            <strong>Simple, scalable, useful</strong>
+          </div>
         </div>
+      </div>
+
+      <div class="about-side">
+        <Skills />
       </div>
     </div>
   </section>

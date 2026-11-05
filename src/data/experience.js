@@ -1,26 +1,31 @@
-export const manifesto = [
+export const timeline = [
   {
-    number: '01',
-    heading: 'Team Lead, SIH Finalist',
-    text: 'Selected among the top 100 teams nationally at Smart India Hackathon. Led problem analysis, task delegation, and coordinated a cross-functional development team.'
+    year: '2022 — Present',
+    title: 'B.Tech in Artificial Intelligence & Data Science',
+    detail: 'Building a strong foundation in AI, full-stack engineering, and product thinking while learning to turn ideas into reliable systems.'
   },
   {
-    number: '02',
-    heading: 'Core Committee Member',
-    text: 'Class Representative for the Department of AI & Data Science. Coordinated communication between students and faculty and organized department-level technical events.'
+    year: '2024',
+    title: 'SIH National Finalist',
+    detail: 'Led technical problem-solving and coordinated a cross-functional team under time-critical conditions, balancing product thinking with execution.'
   },
   {
-    number: '03',
-    heading: 'Technical Mentorship',
-    text: 'Mentored juniors on Python, machine learning fundamentals, and full-stack project setup. Took initiative in presenting project demos during technical symposiums.'
+    year: 'Student Leadership',
+    title: 'Core Committee Member',
+    detail: 'Supported the department through events, communication, and student coordination, helping create a stronger technical culture.'
+  },
+  {
+    year: 'Mentorship',
+    title: 'Technical Guidance',
+    detail: 'Mentored juniors in Python, machine learning fundamentals, and project setup while presenting demos with clarity and confidence.'
   }
 ]
 
 export const certifications = [
-  { key: 'AWS ACADEMY', value: 'PASS', width: '100%' },
-  { key: 'ORACLE AI/ML', value: 'PASS', width: '100%' },
-  { key: 'CHATGPT ENG.', value: 'PASS', width: '100%' },
-  { key: 'DEEPLEARNING.AI', value: 'PASS', width: '100%' }
+  { key: 'AWS Academy', value: 'Completed' },
+  { key: 'Oracle AI/ML', value: 'Completed' },
+  { key: 'ChatGPT Engineering', value: 'Completed' },
+  { key: 'DeepLearning.AI', value: 'Completed' }
 ]
 
-export const tagline = '"Code is not just logic; it is poetry."'
+export const tagline = '"Code is not just logic; it is craftsmanship."'
